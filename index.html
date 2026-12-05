@@ -9,8 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Figtree:wght@300;400;500;600;700&display=swap">
-</head>
-<body>
 <style>
   :root {
     --ink: #111111;
@@ -125,6 +123,7 @@
   .section-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 14px; }
   .section-title { font-family: var(--font-serif); font-size: clamp(30px, 3.6vw, 48px); font-weight: 300; line-height: 1; letter-spacing: 0.03em; }
   .section-title .reg { font-size: 0.4em; vertical-align: super; margin-left: 4px; color: var(--text-dim); }
+  .section-sub { font-size: 10px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--text-faint); margin-top: 12px; }
   .section-note { max-width: 380px; font-size: 12px; font-weight: 300; line-height: 1.7; color: var(--text-dim); letter-spacing: 0.03em; text-align: right; }
 
   .cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
@@ -249,6 +248,20 @@
   .form-links a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,0.45); }
   .form-links a:hover { text-decoration-color: var(--white); }
   .brand-shared { --accent: #8A8F96; --accent-light: #B5BAC1; --accent-hover: #9aa0a7; }
+  /* ---------- Brand news ---------- */
+  .news-list { border-top: 1px solid var(--line); }
+  .news-row { display: grid; grid-template-columns: 150px 1fr; gap: 6px 32px; padding: 22px 80px; border-bottom: 1px solid var(--line); transition: background .3s; }
+  .news-row:hover { background: rgba(255,255,255,0.03); }
+  .news-date { font-family: var(--font-serif); font-size: 15px; color: var(--text-dim); letter-spacing: .04em; }
+  .news-date b { display:block; font-family: var(--font-sans); font-weight: 500; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; margin-top: 6px; color: var(--regent-light); }
+  .news-date b.oci { color: #DDB877; }
+  .news-title { font-family: var(--font-serif); font-size: clamp(18px, 1.8vw, 22px); font-weight: 400; line-height: 1.15; }
+  .news-desc { font-size: 12px; font-weight: 300; line-height: 1.7; letter-spacing: .03em; color: rgba(255,255,255,0.45); margin-top: 4px; max-width: 78ch; }
+  .news-more { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px; padding: 22px 80px 40px; }
+  .news-more a { font-size: 10px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--regent-light); display: inline-flex; align-items: center; gap: 10px; }
+  .news-more a::after { content: ''; width: 24px; height: 1px; background: currentColor; }
+  .news-more span { font-size: 11px; color: var(--text-faint); letter-spacing: .04em; }
+  @media (max-width: 900px) { .news-row, .news-more { padding-left: 32px; padding-right: 32px; } .news-row { grid-template-columns: 1fr; } }
 
   /* ---------- New this month ---------- */
   .brand-new { --accent: var(--regent); --accent-light: var(--regent-light); --accent-hover: #5e849e; }
@@ -326,6 +339,7 @@
   <a href="#regent">Regent Seven Seas</a>
   <a href="#oceania" data-brand="oceania">Oceania Cruises</a>
   <a href="#escalations">Escalations</a>
+  <a href="#news">Brand News</a>
   <a href="#shiptours">Ship Tours</a>
   <a href="#shared">Both Brands</a>
   <a href="https://claude.ai/artifact/P89YxUEf1r59rBjCBrU3ei" target="_blank" rel="noopener">Guide</a>
@@ -335,8 +349,9 @@
 <section class="section brand-new" id="new">
   <div class="section-head">
     <div>
-      <div class="section-eyebrow">Updated November 5, 2026</div>
-      <h2 class="section-title">New This Month<span class="new-badge">14 items</span></h2>
+      <div class="section-eyebrow">Updated December 5, 2026</div>
+      <h2 class="section-title">New This Month<span class="new-badge">13 items</span></h2>
+      <div class="section-sub">Collateral and Offers &nbsp;·&nbsp; Material y ofertas</div>
     </div>
     <p class="section-note">What arrived from Regent and Oceania trade marketing since the September refresh. Offer dates are the brands' own; check the combinability grids before quoting. / Lo que llegó de marketing de ambas marcas desde la actualización de septiembre.</p>
   </div>
@@ -345,27 +360,19 @@
       <div class="ng-eyebrow">New from</div>
       <div class="ng-brand">Regent Seven Seas Cruises<span class="reg">&reg;</span></div>
     </div>
-    <span class="ng-count">8 items</span>
+    <span class="ng-count">7 items</span>
   </div>
   <div class="cards-grid cols-3">
 
-    <a class="content-card card-featured" href="https://ncl.app.box.com/s/b0rkzuan1i1qg9nr264b814w5psazh27/folder/429906633354" target="_blank" rel="noopener">
+    <a class="content-card card-featured" href="https://ncl.box.com/s/1xr2gt78mjaziytzhwdaskzp72htwo9w" target="_blank" rel="noopener">
 
-      <div class="card-number">Regent · Early Access November 1 to 16</div>
-      <div class="card-title">The Black Friday Collection<br>Toolkit</div>
-      <div class="card-desc">Up to 40% off select suite categories plus up to US$500 shipboard credit per suite. Early Access opens November 1 on a select list of sailings (the list was updated October 26 and 30, and some sailings are closed for certain regions), the second release follows November 17, and bookings close December 1. Open in INT USD and BR BRL. Regent's full toolkit: the LATAM and Brazil flyer, A3 and A4 window posters, the PowerPoint slide, social carousels and stories, digital banners, lock-ups and hero images. / Hasta 40% de descuento más hasta US$500 de crédito a bordo por suite. Early Access desde el 1 de noviembre; reservas hasta el 1 de diciembre.</div>
-      <div class="card-tags"><span class="tag">Toolkit</span><span class="tag">Promo</span><span class="tag">LATAM flyer</span></div>
+      <div class="card-number">Regent · December 2 to 31 · sailings removed December 4</div>
+      <div class="card-title">The Gift of Travel<br>Toolkit</div>
+      <div class="card-desc">Up to 40% off select 2027 and 2028 voyages and suite categories on new bookings made December 2 to 31, 2026, with no shipboard credit. The offer page rssc.com/gift-of-travel is live. Open in INT USD and BR BRL; some sailings are closed for certain regions, and EXP271211, EXP271222 and VOY271128 are not part of the offer. Update December 4: 13 more sailings were removed at end of day, so do not quote EXP270128, EXP270128A, EXP280105, GRA271104, GRA280105, GRA280401, MAR270122, PRT280302, SPL270925, VOY270914, VOY271022, VOY271120 or VOY271120A. Combinable with Non-Refundable Deposits, Welcome Back Savings, Onboard Savings, Combo Savings and Seven Seas Society Savings; not combinable with upgrade offers, group pricing, net rates, single supplement specials or other specials. Regent's trade toolkit includes the campaign lock-up and hero image. / Hasta 40% de descuento en viajes 2027 y 2028 seleccionados, en reservas nuevas del 2 al 31 de diciembre de 2026, sin crédito a bordo. Desde el 4 de diciembre se retiraron 13 salidas m&aacute;s de la oferta; revise la lista antes de cotizar. Toolkit de Regent con el lock-up y la imagen principal.</div>
+      <div class="card-tags"><span class="tag">Toolkit</span><span class="tag">Promo</span><span class="tag">Up to 40%</span></div>
       <div class="card-arrow">Open the toolkit</div>
     </a>
-    <a class="content-card" href="https://ncl.box.com/s/tpz9lqgv57dzjdh2cl4bdpgxqdljipgs" target="_blank" rel="noopener">
-      <div class="card-accent-line"></div>
-      <div class="card-number">Regent · updated October 29</div>
-      <div class="card-title">Black Friday Collection<br>Updated Flyers</div>
-      <div class="card-desc">Regent trade marketing refreshed the Black Friday toolkit flyers to match the latest Early Access sailing list (one sailing removed and several discounts changed). Use this version rather than any flyer downloaded before October 29. / Flyers actualizados del Black Friday Collection con la lista más reciente de salidas; use esta versión y no los flyers descargados antes del 29 de octubre.</div>
-      <div class="card-tags"><span class="tag">Toolkit</span><span class="tag">Flyers</span><span class="tag">Updated</span></div>
-      <div class="card-arrow">Open in Box</div>
-    </a>
-    <a class="content-card" href="https://ncl.box.com/s/ooqkk357mtzzzs2ircomqlr14s2clggu" target="_blank" rel="noopener">
+            <a class="content-card" href="https://ncl.box.com/s/ooqkk357mtzzzs2ircomqlr14s2clggu" target="_blank" rel="noopener">
       <div class="card-accent-line"></div>
       <div class="card-number">Regent · ready to send</div>
       <div class="card-title">Northern Europe 2027<br>Email and Social Copy</div>
@@ -422,15 +429,15 @@
     <span class="ng-count">6 items</span>
   </div>
   <div class="cards-grid cols-3">
-    <a class="content-card card-featured oci" href="https://ncl.box.com/s/gqxcz21f81uyhmze4n5nkdg2vm796nfw" target="_blank" rel="noopener">
+    <a class="content-card card-featured oci" href="https://ncl.box.com/s/txq9hjko58yd40lkq07bhnfp4rj43g70" target="_blank" rel="noopener">
 
-      <div class="card-number">Oceania · November 4 to 17</div>
-      <div class="card-title">Black Friday Sale<br>Early Access</div>
-      <div class="card-desc">Up to 50% off on 70 select sailings, combined with Your World Included. Early Access runs November 4 to 17 and the full Black Friday list follows November 18. The brand toolkit has the flyer, banners and social pieces in English; email and Insider Connect assets are still to come. / Hasta 50% de descuento en 70 salidas seleccionadas, del 4 al 17 de noviembre; la lista completa de Black Friday sigue el 18 de noviembre.</div>
-      <div class="card-tags"><span class="tag">Promo</span><span class="tag">Black Friday</span><span class="tag">Early Access</span></div>
-      <div class="card-arrow">Open in Box</div>
+      <div class="card-number">Oceania · December 2 to 27 · list changes December 19</div>
+      <div class="card-title">Holiday Sale<br>LATAM Toolkit</div>
+      <div class="card-desc">Up to 50% off select 2027 and 2028 sailings, promo code ZZBF, categories PH through G depending on the sailing. Combinable with Onboard Savings; not combinable with OCAP. Live since December 2 and extended to December 27. The sailing list changes on December 19: 32 sailings stay the same, 27 close at end of day December 18, 17 are added, 6 drop in discount and 5 go up, so check the extended list before quoting after the 18th. The LATAM toolkit is now on Box: one page adverts (static and editable), social media banners and display banners in Spanish and Portuguese, 11, 15 and 30 second videos and the Excel reference guide. The 4 page LATAM flyer with 20 voyages is still coming. The Brazil toolkit in Portuguese is at <span style="text-decoration:underline">ncl.box.com/s/ekja9al7rwvmxcxfj8jdf57k45zi5hk7</span>, and the offer page is oceaniacruises.com/special-offers/holiday-sale. / Hasta 50% de descuento en salidas 2027 y 2028 seleccionadas, c&oacute;digo ZZBF, del 2 al 27 de diciembre. La lista de salidas cambia el 19 de diciembre. El toolkit LATAM ya est&aacute; en Box: anuncios, banners para redes y display, videos y gu&iacute;a de referencia. El flyer de 4 p&aacute;ginas llegar&aacute; pronto.</div>
+      <div class="card-tags"><span class="tag">Toolkit</span><span class="tag">Up to 50%</span><span class="tag">ZZBF</span><span class="tag">Espa&ntilde;ol</span><span class="tag">Portugu&ecirc;s</span></div>
+      <div class="card-arrow">Open the LATAM toolkit</div>
     </a>
-    <a class="content-card oci" href="https://ncl.box.com/s/gqxcz21f81uyhmze4n5nkdg2vm796nfw" target="_blank" rel="noopener">
+            <a class="content-card oci" href="https://ncl.box.com/s/gqxcz21f81uyhmze4n5nkdg2vm796nfw" target="_blank" rel="noopener">
       <div class="card-accent-line"></div>
       <div class="card-number">Oceania · until December 31</div>
       <div class="card-title">Solo Traveller<br>Fares</div>
@@ -454,13 +461,13 @@
       <div class="card-tags"><span class="tag">e-Brochure</span><span class="tag">Video</span><span class="tag">Brand</span></div>
       <div class="card-arrow">Open in Box</div>
     </a>
-    <a class="content-card oci" href="https://ncl.box.com/s/gqxcz21f81uyhmze4n5nkdg2vm796nfw" target="_blank" rel="noopener">
+    <a class="content-card oci" href="https://ncl.box.com/s/muglksl5oooelcgsxd3hjhvfwpvgjrxs" target="_blank" rel="noopener">
       <div class="card-accent-line"></div>
       <div class="card-number">Oceania · from November 2</div>
       <div class="card-title">Oceania Club<br>Milestone Credit</div>
-      <div class="card-desc">The Free Cruise benefit for Platinum, Diamond and President's Circle members becomes a Milestone Credit worth 14 cruise days, usable on any sailing, category and length, combinable with promotions, with hotels, transfers and airfare allowed in the same booking. Notice in English, Spanish and Portuguese is in Current Campaigns; the brand FAQ follows. / El beneficio de Crucero Gratis pasa a ser un Crédito de Hito equivalente a 14 días de crucero. Aviso en inglés, español y portugués.</div>
-      <div class="card-tags"><span class="tag">Loyalty</span><span class="tag">Español</span><span class="tag">Português</span></div>
-      <div class="card-arrow">Open in Box</div>
+      <div class="card-desc">The Free Cruise benefit for Platinum, Diamond and President's Circle members becomes a Milestone Credit worth 14 cruise days (average qualifying fare per day times 14), issued automatically, usable on the cruise only fare of any eligible voyage, length and category, combinable with public promotions, valid 12 months to book and 24 months to sail. The toolkit holds the rewards tier grid, the benefits grid and the international FAQ; the trade notice in English, Spanish and Portuguese and a summary are in Current Campaigns, Oceania Club Milestone Credit. / El Crucero Gratis pasa a ser un crédito equivalente a 14 días de crucero, emitido automáticamente, válido 12 meses para reservar y 24 para zarpar. Grilla de niveles, grilla de beneficios y FAQ en el toolkit; aviso en español y portugués en Box.</div>
+      <div class="card-tags"><span class="tag">Loyalty</span><span class="tag">FAQ</span><span class="tag">Español</span><span class="tag">Português</span></div>
+      <div class="card-arrow">Open the toolkit</div>
     </a>
     <a class="content-card oci" href="https://ncl.box.com/s/gqxcz21f81uyhmze4n5nkdg2vm796nfw" target="_blank" rel="noopener">
       <div class="card-accent-line"></div>
@@ -528,7 +535,7 @@
       <div class="card-number">05</div>
       <svg class="card-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="30" height="26" rx="1"/><path d="M3 24l9-9 7 7 5-5 9 9"/><circle cx="26" cy="12" r="2.5"/></svg>
       <div class="card-title">Creative Assets &amp;<br>Toolkits</div>
-      <div class="card-desc">Current Campaigns (Black Friday Collection 2026, The Europe Edition 2027, Single Supplement, Prestige, Explorer Class Reimagined, Quiet Luxury of Europe, Legendary Journey), plus Images, Videos, Flyers and Promotions, and Sales Tools such as the October sales tool summary, Immediate Confirmation Rates, value comparisons, Upgrade Advantage, Reconnect on Regent and the Blueprint to Unrivaled Profitability.</div>
+      <div class="card-desc">Current Campaigns (The Gift of Travel 2026, The Europe Edition 2027, Single Supplement, Prestige, Explorer Class Reimagined, Quiet Luxury of Europe, Legendary Journey), plus Images, Videos, Flyers and Promotions, and Sales Tools such as the October sales tool summary, Immediate Confirmation Rates, value comparisons, Upgrade Advantage, Reconnect on Regent and the Blueprint to Unrivaled Profitability.</div>
       <div class="card-tags"><span class="tag">Campaigns</span><span class="tag">Images</span><span class="tag">Video</span></div>
       <div class="card-arrow">Open in Box</div>
     </a>
@@ -617,7 +624,7 @@
         <span class="oci-pill">05 Creative</span>
       </div>
       <h3>Creative Assets &amp; Toolkits</h3>
-      <p>Current Campaigns (Caribbean Winter Escape, Solo Traveller Fares, Exceptional Savings, Joy of Traveling Well, Ultimate Exploration, Sell Five Sail Free, the 2028 and 2029 Collection of Voyages launch videos and season fact sheet, the Aurelia toolkit with banners, social tiles, videos, ship and suite images and inaugural season voyage maps, the Sonata toolkit with suite renderings, and destination toolkits for the Caribbean, Europe and Alaska), plus Images, Videos (now sorted into Dining Venues, Onboard Life, Finest Cuisine at Sea, destination sizzles and guest testimonials) and Virtual Backgrounds.</p>
+      <p>Current Campaigns (Holiday Sale 2026, Caribbean Winter Escape, Solo Traveller Fares, Exceptional Savings, Joy of Traveling Well, Ultimate Exploration, Sell Five Sail Free, the 2028 and 2029 Collection of Voyages launch videos and season fact sheet, the Aurelia toolkit with banners, social tiles, videos, ship and suite images and inaugural season voyage maps, the Sonata toolkit with suite renderings, and destination toolkits for the Caribbean, Europe and Alaska), plus Images, Videos (now sorted into Dining Venues, Onboard Life, Finest Cuisine at Sea, destination sizzles and guest testimonials) and Virtual Backgrounds.</p>
       <div class="oci-open">Open in Box <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
     </a>
 
@@ -671,6 +678,35 @@
       <div class="card-arrow" style="opacity:1;transform:none;color:var(--text-faint);">Include booking number, guest name and sail date</div>
     </div>
 
+  </div>
+</section>
+
+<!-- ============ BRAND NEWS ============ -->
+<section class="section brand-regent" id="news">
+  <div class="section-head">
+    <div>
+      <div class="section-eyebrow">Updated December 3, 2026 &nbsp;·&nbsp; refreshed every Thursday</div>
+      <h2 class="section-title">Brand News</h2>
+    </div>
+    <p class="section-note">Press releases, new ships and itineraries, onboard launches and policy changes from both brands, cleared for travel partners. The three latest below; the full feed since January 2026 is on the Brand News page. / Comunicados, barcos nuevos y cambios de pol&iacute;tica de ambas marcas, aptos para socios.</p>
+  </div>
+  <div class="news-list">
+    <a class="news-row" href="https://claude.ai/artifact/2oPuviAkvfJv7yyN8327B6" target="_blank" rel="noopener">
+      <div class="news-date">December 2, 2026<b class="oci">Oceania</b></div>
+      <div><div class="news-title">Oceania celebrates the steel cutting of Oceania Arietta</div><div class="news-desc">Construction begins at Fincantieri's Genoa Sestri shipyard on the second of five Sonata Class ships, following Oceania Sonata; Arietta is scheduled to set sail in 2029. Press release cleared for partners from 9 am EST on December 2. / Comienza la construcci&oacute;n del segundo barco de la clase Sonata en el astillero de Fincantieri en G&eacute;nova; zarpar&aacute; en 2029.</div></div>
+    </a>
+    <a class="news-row" href="https://claude.ai/artifact/2oPuviAkvfJv7yyN8327B6" target="_blank" rel="noopener">
+      <div class="news-date">November 19, 2026<b class="oci">Oceania</b></div>
+      <div><div class="news-title">Oceania unveils the Chef's Studio aboard Oceania Marina</div><div class="news-desc">An 18 guest venue for chef led seminars, workshops and the Test Kitchen Series (one hour classes on sea days, USD 49 per person), open to guests from November 25, 2026; it extends to Oceania Riviera in 2027 and will debut on Oceania Sonata and Oceania Aurelia. / Nuevo espacio para 18 hu&eacute;spedes con seminarios, talleres y clases de una hora a USD 49, abierto desde el 25 de noviembre de 2026.</div></div>
+    </a>
+    <a class="news-row" href="https://claude.ai/artifact/2oPuviAkvfJv7yyN8327B6" target="_blank" rel="noopener">
+      <div class="news-date">November 19, 2026<b class="oci">Oceania</b></div>
+      <div><div class="news-title">Oceania Aurelia 2028 Around the World voyage relaunched and open for reservations</div><div class="news-desc">New itinerary of about six months from the Antarctic Peninsula to Greenland, with the Amazon and the Mediterranean in between: 37 countries, 95 ports, 11 overnights, plus exclusive Around the World amenities on top of Your World Included. Updated brochure and toolkit available. / Nuevo itinerario de unos seis meses de la Pen&iacute;nsula Ant&aacute;rtica a Groenlandia, 37 pa&iacute;ses y 95 puertos, ya abierto a reservas.</div></div>
+    </a>
+  </div>
+  <div class="news-more">
+    <a href="https://claude.ai/artifact/2oPuviAkvfJv7yyN8327B6" target="_blank" rel="noopener">Open the Brand News page</a>
+    <span>8 items since January 2026 &nbsp;&middot;&nbsp; filter by brand and type &nbsp;&middot;&nbsp; English and Spanish</span>
   </div>
 </section>
 
@@ -824,6 +860,6 @@
     <div class="color-dot" style="background:#001D32; border: 1px solid rgba(255,255,255,0.2);"></div>
     <div class="color-dot" style="background:#A36A36;"></div>
   </div>
-  <div class="footer-note">Content lives in Latam GSA Box &nbsp;·&nbsp; Updated November 5, 2026</div>
+  <div class="footer-note">Content lives in Latam GSA Box &nbsp;·&nbsp; Updated December 5, 2026</div>
 </footer>
 </body></html>
